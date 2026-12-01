@@ -253,23 +253,6 @@
         "type": "github"
       }
     },
-    "ghostel": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1792405838,
-        "narHash": "sha256-1eIMfkPrczsirteuN3uM4axj8ZW3pt0TpPG+Lpos2uU=",
-        "owner": "dakra",
-        "repo": "ghostel",
-        "rev": "b77eae6f58ed1fc9b36694807e84a4bb6dfbf9fd",
-        "type": "github"
-      },
-      "original": {
-        "owner": "dakra",
-        "ref": "v0.59.0",
-        "repo": "ghostel",
-        "type": "github"
-      }
-    },
     "merman-nix": {
       "inputs": {
         "caisson": "caisson_2",
@@ -487,7 +470,6 @@
         "caisson": "caisson",
         "emacs-overlay": "emacs-overlay",
         "flake-parts": "flake-parts_2",
-        "ghostel": "ghostel",
         "merman-nix": "merman-nix",
         "nemacs": "nemacs",
         "nixpkgs": "nixpkgs_3",

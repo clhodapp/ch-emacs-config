@@ -104,7 +104,7 @@ in
         inherit lib pkgs;
         # Packages consumed as plain (non-flake) inputs.
         sources = {
-          inherit (closure-lib.caisson.dependencies) pr-review ghostel;
+          inherit (closure-lib.caisson.dependencies) pr-review;
         };
       })
       emacsLib.emacsPackages
