@@ -82,6 +82,12 @@ in
         (lib.optionalString (present "default") ''
           (custom-set-faces
            '(default ((t (:font ${family "default"} :height ${toString defaultHeight})))))
+          ;; Monaspace's texture healing is its `calt' feature, which
+          ;; HarfBuzz applies only to text that a composition rule hands
+          ;; it; without a rule, Emacs draws letters one glyph at a time.
+          (let ((rule (list (vector "[[:alnum:]_]+" 0 #'font-shape-gstring))))
+            (dolist (range '((?0 . ?9) (?A . ?Z) (?a . ?z) ?_))
+              (set-char-table-range composition-function-table range rule)))
         '')
         # Order matters: the monochrome fallback is registered first and
         # the colour font prepended over it, so colour wins where both
