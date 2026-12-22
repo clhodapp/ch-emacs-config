@@ -71,9 +71,10 @@
             # a profile of the user.
             assert editor.profile.path == "$HOME/.local/state/caisson/profiles/nemacs/editor";
             # The desktop entry and `$EDITOR` run the launchers of the
-            # editor by the path of the profile.
-            assert
-              home.xdg.desktopEntries.emacsclient.exec == "${profileDir}/bin/emacsclient-desktop-launcher %F";
+            # editor by the path of the profile. The desktop entry is under
+            # `XDG_DATA_HOME`, before the stock entry of the same name in
+            # the `share` directory of the profile.
+            assert home.xdg.dataFile ? "applications/emacsclient.desktop";
             assert home.home.sessionVariables.EDITOR == "${profileDir}/bin/emacsclient-editor-launcher";
             # The profile is on `PATH`, and its fonts are in fontconfig.
             assert builtins.elem "$HOME/.local/state/caisson/profiles/nemacs/editor/bin" home.home.sessionPath;
@@ -87,6 +88,8 @@
               test -x ${editor.package}/bin/emacsclient-editor-launcher
               test -x ${editor.package}/bin/ch-emacs-config-daemon-ensure
               test -d ${editor.package}/share/fonts
+              grep -qx 'Exec=${profileDir}/bin/emacsclient-desktop-launcher %F' \
+                ${home.xdg.dataFile."applications/emacsclient.desktop".source}
               ln -s ${home.home.activationPackage} $out
             '';
         };

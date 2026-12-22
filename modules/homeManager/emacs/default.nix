@@ -144,38 +144,47 @@ in
             # the profile of the editor, because desktop caches and pins
             # keep the Exec line they saw when they indexed the entry, and
             # nothing that changes with a generation may appear in it.
-            xdg.desktopEntries.emacsclient = {
-              name = "Emacs (Client)";
-              genericName = "Text Editor";
-              comment = "Edit text";
-              exec = "${profilePath}/bin/emacsclient-desktop-launcher %F";
-              icon = "emacs";
-              terminal = false;
-              type = "Application";
-              categories = [
-                "Development"
-                "TextEditor"
-              ];
-              mimeType = [
-                "text/english"
-                "text/plain"
-                "text/x-makefile"
-                "text/x-c++hdr"
-                "text/x-c++src"
-                "text/x-chdr"
-                "text/x-csrc"
-                "text/x-java"
-                "text/x-moc"
-                "text/x-pascal"
-                "text/x-tcl"
-                "text/x-tex"
-                "application/x-shellscript"
-                "text/x-c"
-                "text/x-c++"
-              ];
-              startupNotify = true;
-              settings.StartupWMClass = "Emacs";
-            };
+            #
+            # The profile of the editor has the stock entry under the same
+            # name, and its `share` directory is in `XDG_DATA_DIRS`. This
+            # entry goes under `XDG_DATA_HOME`, which comes before every
+            # directory of `XDG_DATA_DIRS`, so the desktop finds this entry
+            # and not the stock entry.
+            xdg.dataFile."applications/emacsclient.desktop".source = "${
+              pkgs.makeDesktopItem {
+                name = "emacsclient";
+                desktopName = "Emacs (Client)";
+                genericName = "Text Editor";
+                comment = "Edit text";
+                exec = "${profilePath}/bin/emacsclient-desktop-launcher %F";
+                icon = "emacs";
+                terminal = false;
+                type = "Application";
+                categories = [
+                  "Development"
+                  "TextEditor"
+                ];
+                mimeTypes = [
+                  "text/english"
+                  "text/plain"
+                  "text/x-makefile"
+                  "text/x-c++hdr"
+                  "text/x-c++src"
+                  "text/x-chdr"
+                  "text/x-csrc"
+                  "text/x-java"
+                  "text/x-moc"
+                  "text/x-pascal"
+                  "text/x-tcl"
+                  "text/x-tex"
+                  "application/x-shellscript"
+                  "text/x-c"
+                  "text/x-c++"
+                ];
+                startupNotify = true;
+                startupWMClass = "Emacs";
+              }
+            }/share/applications/emacsclient.desktop";
 
             # With a managed daemon in the session, it is the editor. The
             # path in the profile outlives the shells that capture it.

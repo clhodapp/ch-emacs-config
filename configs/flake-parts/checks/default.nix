@@ -277,7 +277,7 @@ in
         caisson-consumer = {
           top = callConsumer { path = self.outPath + "/tests/integration/caisson-consumer"; };
           category = "build";
-          description = "a home-manager configuration that declares the editor as a nemacs configuration builds, and names the profile of the editor in the desktop entry, `$EDITOR`, `PATH` and fontconfig";
+          description = "a home-manager configuration that declares the editor as a nemacs configuration builds, and names the profile of the editor in the desktop entry under `XDG_DATA_HOME`, `$EDITOR`, `PATH` and fontconfig";
         };
 
         daemon-launchers = {
