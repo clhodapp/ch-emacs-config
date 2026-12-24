@@ -73,13 +73,13 @@
           inherit (inputs) nemacs;
         };
 
-        inherit (caisson.lib.caisson.defaultDirs ./.)
+        inherit (caisson.lib.caisson.conventions ./.)
           modules
           configs
           libOverlays
           pkgOverlays
+          pkgSets
           ;
-        pkgSets = lib: lib.caisson.nixpkgs.mkConfigurations { };
       };
     in
     lib.caisson.flake-parts.mkTopConfiguration { };
