@@ -62,15 +62,15 @@
         name = "ch-emacs-config";
         systems = [ "x86_64-linux" ];
 
-        projects = {
-          inherit caisson;
+        projects = dependencies: {
+          inherit (dependencies) caisson;
           # `pkgs.merman-nix.merman-preview`, the headless mermaid renderer
           # behind render-dwim and mermaid-preview and the mermaid language
           # server the shared table spawns, arrives as `merman-nix/default`.
-          merman-nix = inputs.merman-nix;
+          inherit (dependencies) merman-nix;
           # `lib.nemacs`, and the Home Manager module `nemacs/nemacs` the
           # module `emacs` imports.
-          inherit (inputs) nemacs;
+          inherit (dependencies) nemacs;
         };
 
         inherit (caisson.lib.caisson.conventions ./.)

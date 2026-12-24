@@ -34,9 +34,9 @@
         defaultEcosystemSrc = dependencies: { nixpkgs-lib = dependencies.nixpkgs; };
         name = "consumer";
         systems = [ system ];
-        projects = {
-          inherit caisson nemacs;
-          ch-emacs-config = parent;
+        projects = dependencies: {
+          inherit (dependencies) caisson nemacs;
+          ch-emacs-config = dependencies.parent;
         };
         configs = lib: lib.caisson.mkModules ./configs;
         pkgSets = lib: lib.caisson.nixpkgs.mkConfigurations { };
