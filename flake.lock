@@ -261,11 +261,11 @@
         "nixpkgs-lib": "nixpkgs-lib_3"
       },
       "locked": {
-        "lastModified": 1798106805,
-        "narHash": "sha256-ipu42n7xDrQslrJb4bkjFpFefyKBSyZgGvFO3XcRWYI=",
+        "lastModified": 1798181929,
+        "narHash": "sha256-S1Uy0jROTDMpGcz10s418MaTZPLxsgl2V3Rg2b2VfPg=",
         "owner": "clhodapp",
         "repo": "merman-nix",
-        "rev": "84479db4164d359833d1c4e6993b73c8ceb4b8c5",
+        "rev": "525e45429a758edb0afea2045c06271f67fb8eac",
         "type": "github"
       },
       "original": {
